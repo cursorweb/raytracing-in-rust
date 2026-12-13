@@ -1,4 +1,4 @@
-use crate::{color::Color, hittable::HitRecord, ray::Ray};
+use crate::{hittable::HitRecord, math::color::Color, math::ray::Ray};
 
 mod dielectric;
 mod lambertian;

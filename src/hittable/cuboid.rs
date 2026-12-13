@@ -1,10 +1,10 @@
 use std::sync::Arc;
 
 use crate::{
-    color::Color,
     hittable::{HittableList, Mesh, Triangle},
     material::{Lambertian, Material},
-    vec3::Point3,
+    math::color::Color,
+    math::vec3::Point3,
 };
 
 pub fn new_cuboid(

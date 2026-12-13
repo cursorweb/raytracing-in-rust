@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
-use crate::vec3::{Vec3, Point3, dot, cross, unit_vector};
-use crate::ray::Ray;
+use crate::math::vec3::{Vec3, Point3, dot, cross, unit_vector};
+use crate::math::ray::Ray;
 use crate::hittable::{HitRecord, Hittable};
 use crate::material::Material;
 

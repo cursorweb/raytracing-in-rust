@@ -1,10 +1,11 @@
 use super::Material;
-use crate::color::Color;
 use crate::hittable::HitRecord;
 use crate::material::ScatterRecord;
-use crate::ray::Ray;
-use crate::vec3;
+use crate::math::color::Color;
+use crate::math::ray::Ray;
+use crate::math::vec3;
 
+/// Metallic material
 pub struct Metal {
     albedo: Color,
     fuzz: f64,

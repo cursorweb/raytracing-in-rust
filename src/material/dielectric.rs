@@ -1,10 +1,11 @@
 use super::Material;
-use crate::color::Color;
 use crate::hittable::HitRecord;
 use crate::material::ScatterRecord;
-use crate::ray::Ray;
-use crate::{common, vec3};
+use crate::math::color::Color;
+use crate::math::ray::Ray;
+use crate::math::{utils, vec3};
 
+/// Glass material
 pub struct Dielectric {
     /// Index of refraction
     ir: f64,
@@ -38,7 +39,7 @@ impl Material for Dielectric {
 
         let cannot_refract = refraction_ratio * sin_theta > 1.0;
         let direction = if cannot_refract
-            || Self::reflectance(cos_theta, refraction_ratio) > common::random_double()
+            || Self::reflectance(cos_theta, refraction_ratio) > utils::random_double()
         {
             vec3::reflect(unit_direction, rec.normal)
         } else {

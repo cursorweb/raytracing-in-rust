@@ -1,6 +1,7 @@
 use crate::hittable::{HitRecord, Hittable};
-use crate::ray::Ray;
+use crate::math::ray::Ray;
 
+/// A hittable_list is a collection of objects
 #[derive(Default)]
 pub struct HittableList {
     objects: Vec<Box<dyn Hittable>>,

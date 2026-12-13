@@ -2,8 +2,8 @@ use std::sync::Arc;
 
 use crate::hittable::{HitRecord, Hittable};
 use crate::material::Material;
-use crate::ray::Ray;
-use crate::vec3::{self, Point3};
+use crate::math::ray::Ray;
+use crate::math::vec3::{self, Point3};
 
 pub struct Sphere {
     center: Point3,

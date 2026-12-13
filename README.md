@@ -31,10 +31,6 @@ We will likely use image crates, such as `image`, and other crates for parsing `
 - [ ] animated GIF of scene
 - [ ] denoising
 
-## 💢 Possible Challenges
-- Parsing `.stl` files may be difficult.
-- Math behind geometries other than spheres may be very technical.
-
 ## 🖼️ Showcase
 ![Dragon](./showcase/dragon.png)
 > Dragon rendered from `.stl` file

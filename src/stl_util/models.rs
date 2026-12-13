@@ -4,10 +4,10 @@ use std::sync::Arc;
 
 use super::import_stl;
 use crate::{
-    color::Color,
     hittable::Mesh,
     material::{Lambertian, Metal},
-    vec3::Point3,
+    math::color::Color,
+    math::vec3::Point3,
 };
 
 pub fn tree(pos: Point3) -> Box<Mesh> {

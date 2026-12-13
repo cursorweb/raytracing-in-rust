@@ -1,7 +1,8 @@
 use crate::hittable::{HitRecord, Hittable, Triangle};
-use crate::ray::Ray;
-use crate::vec3::Point3;
+use crate::math::ray::Ray;
+use crate::math::vec3::Point3;
 
+/// A mesh is made up of triangles
 #[derive(Default)]
 pub struct Mesh {
     pub objects: Vec<Triangle>,

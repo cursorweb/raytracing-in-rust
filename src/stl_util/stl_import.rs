@@ -5,7 +5,7 @@ use crate::{
     config::SHOW_DIAGONISTICS,
     hittable::{Mesh, Triangle},
     material::Material,
-    vec3::Point3,
+    math::vec3::Point3,
 };
 
 /// Import an stl file and turn it into a `Mesh`

@@ -4,8 +4,8 @@ use image::{ImageBuffer, ImageReader, Rgba};
 
 use crate::hittable::{HitRecord, Hittable, Triangle};
 use crate::material::Material;
-use crate::ray::Ray;
-use crate::vec3::{self, Point3};
+use crate::math::ray::Ray;
+use crate::math::vec3::{self, Point3};
 
 pub struct Photo {
     top_left: Point3,

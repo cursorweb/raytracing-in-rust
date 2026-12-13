@@ -1,7 +1,7 @@
 use std::fmt::{Display, Formatter, Result};
 use std::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub};
 
-use crate::common;
+use crate::math::utils;
 
 #[derive(Copy, Clone, Default)]
 pub struct Vec3 {
@@ -23,17 +23,17 @@ impl Vec3 {
 
     pub fn random() -> Vec3 {
         Vec3::new(
-            common::random_double(),
-            common::random_double(),
-            common::random_double(),
+            utils::random_double(),
+            utils::random_double(),
+            utils::random_double(),
         )
     }
 
     pub fn random_range(min: f64, max: f64) -> Vec3 {
         Vec3::new(
-            common::random_double_range(min, max),
-            common::random_double_range(min, max),
-            common::random_double_range(min, max),
+            utils::random_double_range(min, max),
+            utils::random_double_range(min, max),
+            utils::random_double_range(min, max),
         )
     }
 
@@ -201,8 +201,8 @@ pub fn random_unit_vector() -> Vec3 {
 pub fn random_in_unit_disk() -> Vec3 {
     loop {
         let p = Vec3::new(
-            common::random_double_range(-1.0, 1.0),
-            common::random_double_range(-1.0, 1.0),
+            utils::random_double_range(-1.0, 1.0),
+            utils::random_double_range(-1.0, 1.0),
             0.0,
         );
         if p.length_squared() >= 1.0 {

@@ -1,8 +1,13 @@
 use std::sync::Arc;
 
 use crate::material::Material;
-use crate::ray::Ray;
-use crate::vec3::{self, Point3, Vec3};
+use crate::math::ray::Ray;
+use crate::math::vec3::{self, Point3, Vec3};
+
+/// A hittable is a trait that implements a function to tell you how a ray hit the object (if at all)
+pub trait Hittable: Send + Sync {
+    fn hit(&self, ray: &Ray, t_min: f64, t_max: f64) -> Option<HitRecord>;
+}
 
 #[derive(Clone, Default)]
 pub struct HitRecord {
@@ -10,7 +15,7 @@ pub struct HitRecord {
     pub p: Point3,
     pub normal: Vec3,
     pub mat: Option<Arc<dyn Material>>,
-    /// t of ray
+    /// t of ray (ray r = origin + t * dir)
     pub t: f64,
     pub front_face: bool,
 }
@@ -24,8 +29,4 @@ impl HitRecord {
             -outward_normal
         };
     }
-}
-
-pub trait Hittable: Send + Sync {
-    fn hit(&self, ray: &Ray, t_min: f64, t_max: f64) -> Option<HitRecord>;
 }

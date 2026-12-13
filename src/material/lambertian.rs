@@ -1,10 +1,10 @@
 use crate::{
-    Color, Ray,
     hittable::HitRecord,
     material::{Material, ScatterRecord},
-    vec3,
+    math::{color::Color, ray::Ray, vec3},
 };
 
+/// Lambertian is solid color
 pub struct Lambertian {
     albedo: Color,
 }

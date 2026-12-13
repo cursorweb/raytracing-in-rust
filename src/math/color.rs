@@ -1,5 +1,5 @@
-use crate::common;
-use crate::vec3::Vec3;
+use crate::math::utils;
+use crate::math::vec3::Vec3;
 
 // Type alias
 pub type Color = Vec3;
@@ -16,8 +16,8 @@ pub fn color_to_array(color: Color, samples: i32) -> [u8; 3] {
     b = f64::sqrt(scale * b);
 
     [
-        (256.0 * common::clamp(r, 0.0, 0.999)) as u8,
-        (256.0 * common::clamp(g, 0.0, 0.999)) as u8,
-        (256.0 * common::clamp(b, 0.0, 0.999)) as u8,
+        (256.0 * utils::clamp(r, 0.0, 0.999)) as u8,
+        (256.0 * utils::clamp(g, 0.0, 0.999)) as u8,
+        (256.0 * utils::clamp(b, 0.0, 0.999)) as u8,
     ]
 }
