@@ -1,22 +1,26 @@
 use std::sync::Arc;
 
+use crate::hittable::bvh_node::Aabb;
 use crate::hittable::{GeometryStats, HitRecord, Hittable};
 use crate::material::Material;
 use crate::math::ray::Ray;
-use crate::math::vec3::{self, Point3};
+use crate::math::vec3::{self, Point3, Vec3};
 
 pub struct Sphere {
     center: Point3,
     radius: f64,
     mat: Arc<dyn Material>,
+    bbox: Aabb,
 }
 
 impl Sphere {
     pub fn new(center: Point3, radius: f64, mat: Arc<dyn Material>) -> Self {
+        let rvec = Vec3::new(radius, radius, radius);
         Self {
             center,
             radius,
             mat,
+            bbox: Aabb::new(center - rvec, center + rvec),
         }
     }
 }
@@ -54,6 +58,10 @@ impl Hittable for Sphere {
         let outward_normal = (rec.p - self.center) / self.radius;
         rec.set_face_normal(r, outward_normal);
         Some(rec)
+    }
+
+    fn bounding_box(&self) -> Aabb {
+        self.bbox
     }
 
     fn geometry_stats(&self) -> GeometryStats {

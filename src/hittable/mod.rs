@@ -1,3 +1,4 @@
+mod bvh_node;
 mod cuboid;
 mod hittable;
 mod hittable_list;

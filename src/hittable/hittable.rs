@@ -1,5 +1,6 @@
 use std::sync::Arc;
 
+use crate::hittable::bvh_node::Aabb;
 use crate::material::Material;
 use crate::math::ray::Ray;
 use crate::math::vec3::{self, Point3, Vec3};
@@ -12,7 +13,11 @@ pub struct GeometryStats {
 
 /// A hittable is a trait that implements a function to tell you how a ray hit the object (if at all)
 pub trait Hittable: Send + Sync {
+    /// t_min and t_max: valid hit interval. Below t_min, too close to ray origin, probably self-intersection
+    /// Outside t_max, it means some earlier object has hit it
     fn hit(&self, ray: &Ray, t_min: f64, t_max: f64) -> Option<HitRecord>;
+    fn bounding_box(&self) -> Aabb;
+
     fn geometry_stats(&self) -> GeometryStats;
 }
 
