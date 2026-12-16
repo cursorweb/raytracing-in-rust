@@ -2,7 +2,7 @@ use std::fs::OpenOptions;
 use std::sync::Arc;
 
 use crate::{
-    config::SHOW_DIAGONISTICS,
+    config::SHOW_STATS,
     hittable::{Mesh, Triangle},
     material::Material,
     math::vec3::Point3,
@@ -25,13 +25,13 @@ pub fn import_stl(
         })
         .collect();
 
-    if SHOW_DIAGONISTICS {
+    if SHOW_STATS {
         println!("{file} Triangles: {}", triangles.len());
     }
 
     let mut mesh = Mesh::new(triangles);
 
-    if SHOW_DIAGONISTICS {
+    if SHOW_STATS {
         println!("\tCenter: {}", mesh.center());
         println!("\tRadius: {}", mesh.radius());
     }

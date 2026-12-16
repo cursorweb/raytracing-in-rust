@@ -72,4 +72,13 @@ impl Hittable for Mesh {
 
         temp_rec
     }
+
+    fn geometry_stats(&self) -> crate::hittable::GeometryStats {
+        let triangles = self.objects.len();
+        crate::hittable::GeometryStats {
+            objects: 1,
+            triangles,
+            bytes: size_of::<Self>() + self.objects.capacity() * size_of::<Triangle>(),
+        }
+    }
 }

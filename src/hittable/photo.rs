@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use image::{ImageBuffer, ImageReader, Rgba};
 
-use crate::hittable::{HitRecord, Hittable, Triangle};
+use crate::hittable::{GeometryStats, HitRecord, Hittable, Triangle};
 use crate::material::Material;
 use crate::math::ray::Ray;
 use crate::math::vec3::{self, Point3};
@@ -83,5 +83,13 @@ impl Hittable for Photo {
         }
 
         None
+    }
+
+    fn geometry_stats(&self) -> GeometryStats {
+        GeometryStats {
+            objects: 1,
+            triangles: 2,
+            bytes: size_of::<Self>() + self.pixels.as_raw().capacity(),
+        }
     }
 }

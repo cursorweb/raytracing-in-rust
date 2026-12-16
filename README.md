@@ -47,3 +47,4 @@ See [`RUN.md`](RUN.md)
 ## 🔥 Inspirations
 - Ray Tracing Road to Rust: https://the-ray-tracing-road-to-rust.vercel.app/
 - Scratchapixel: https://www.scratchapixel.com/index.html
+- BVH: https://jacco.ompf2.com/2022/04/13/how-to-build-a-bvh-part-1-basics/

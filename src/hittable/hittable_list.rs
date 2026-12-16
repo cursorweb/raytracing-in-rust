@@ -15,6 +15,10 @@ impl HittableList {
     pub fn add(&mut self, object: Box<dyn Hittable>) {
         self.objects.push(object);
     }
+
+    pub fn len(&self) -> usize {
+        self.objects.len()
+    }
 }
 
 impl Hittable for HittableList {
@@ -30,5 +34,20 @@ impl Hittable for HittableList {
         }
 
         temp_rec
+    }
+
+    fn geometry_stats(&self) -> crate::hittable::GeometryStats {
+        let mut stats = crate::hittable::GeometryStats {
+            objects: 0,
+            triangles: 0,
+            bytes: size_of::<Self>() + self.objects.capacity() * size_of::<Box<dyn Hittable>>(),
+        };
+        for object in &self.objects {
+            let s = object.geometry_stats();
+            stats.objects += s.objects;
+            stats.triangles += s.triangles;
+            stats.bytes += s.bytes;
+        }
+        stats
     }
 }

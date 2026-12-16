@@ -4,9 +4,16 @@ use crate::material::Material;
 use crate::math::ray::Ray;
 use crate::math::vec3::{self, Point3, Vec3};
 
+pub struct GeometryStats {
+    pub objects: usize,
+    pub triangles: usize,
+    pub bytes: usize,
+}
+
 /// A hittable is a trait that implements a function to tell you how a ray hit the object (if at all)
 pub trait Hittable: Send + Sync {
     fn hit(&self, ray: &Ray, t_min: f64, t_max: f64) -> Option<HitRecord>;
+    fn geometry_stats(&self) -> GeometryStats;
 }
 
 #[derive(Clone, Default)]

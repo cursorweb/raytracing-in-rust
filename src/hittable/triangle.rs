@@ -1,9 +1,9 @@
 use std::sync::Arc;
 
-use crate::math::vec3::{Vec3, Point3, dot, cross, unit_vector};
-use crate::math::ray::Ray;
-use crate::hittable::{HitRecord, Hittable};
+use crate::hittable::{GeometryStats, HitRecord, Hittable};
 use crate::material::Material;
+use crate::math::ray::Ray;
+use crate::math::vec3::{Point3, Vec3, cross, dot, unit_vector};
 
 pub struct Triangle {
     pub vertex0: Point3,
@@ -13,12 +13,25 @@ pub struct Triangle {
 }
 
 impl Triangle {
-    pub fn new(vertex0: Point3, vertex1: Point3, vertex2: Point3, material: Arc<dyn Material>) -> Self {
-        Self { vertex0, vertex1, vertex2, material }
+    pub fn new(
+        vertex0: Point3,
+        vertex1: Point3,
+        vertex2: Point3,
+        material: Arc<dyn Material>,
+    ) -> Self {
+        Self {
+            vertex0,
+            vertex1,
+            vertex2,
+            material,
+        }
     }
 
     fn normal(&self) -> Vec3 {
-        unit_vector(cross(self.vertex1 - self.vertex0, self.vertex2 - self.vertex0))
+        unit_vector(cross(
+            self.vertex1 - self.vertex0,
+            self.vertex2 - self.vertex0,
+        ))
     }
 }
 
@@ -72,5 +85,13 @@ impl Hittable for Triangle {
 
         rec.set_face_normal(ray, triangle_normal);
         Some(rec)
+    }
+
+    fn geometry_stats(&self) -> GeometryStats {
+        GeometryStats {
+            objects: 1,
+            triangles: 1,
+            bytes: size_of::<Self>(),
+        }
     }
 }

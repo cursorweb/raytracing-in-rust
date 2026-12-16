@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use crate::hittable::{HitRecord, Hittable};
+use crate::hittable::{GeometryStats, HitRecord, Hittable};
 use crate::material::Material;
 use crate::math::ray::Ray;
 use crate::math::vec3::{self, Point3};
@@ -54,5 +54,13 @@ impl Hittable for Sphere {
         let outward_normal = (rec.p - self.center) / self.radius;
         rec.set_face_normal(r, outward_normal);
         Some(rec)
+    }
+
+    fn geometry_stats(&self) -> GeometryStats {
+        GeometryStats {
+            objects: 1,
+            triangles: 0,
+            bytes: size_of::<Self>(),
+        }
     }
 }
