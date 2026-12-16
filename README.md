@@ -43,6 +43,7 @@ We will likely use image crates, such as `image`, and other crates for parsing `
 
 ## 🚀 Running
 See [`RUN.md`](RUN.md)
+See [`OPTIMIZATIONS.md](OPTIMIZATIONS.md) for speed improvements
 
 ## 🔥 Inspirations
 - Ray Tracing Road to Rust: https://the-ray-tracing-road-to-rust.vercel.app/

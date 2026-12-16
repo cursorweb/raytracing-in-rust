@@ -1,5 +1,3 @@
-use rand::Rng;
-
 // Constants
 
 pub use std::f64::INFINITY;
@@ -12,7 +10,7 @@ pub fn degrees_to_radians(degrees: f64) -> f64 {
 
 /// Return a random real in [0.0, 1.0)
 pub fn random_double() -> f64 {
-    rand::rng().random()
+    fastrand::f64()
 }
 
 /// Return a random real in [min, max)

@@ -12,6 +12,7 @@ use rustx::render::camera::Camera;
 use rustx::stl_util;
 
 pub fn create_scene() -> (HittableList, Camera) {
+    fastrand::seed(67);
     let cam = create_camera();
     let mut world = HittableList::new();
 
