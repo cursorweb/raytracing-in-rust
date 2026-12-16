@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use crate::hittable::bvh_node::Aabb;
+use crate::hittable::aabb::Aabb;
 use crate::hittable::{GeometryStats, HitRecord, Hittable};
 use crate::material::Material;
 use crate::math::ray::Ray;

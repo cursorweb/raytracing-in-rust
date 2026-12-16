@@ -6,9 +6,31 @@ pub struct Aabb {
     max: Point3,
 }
 
+impl Default for Aabb {
+    fn default() -> Self {
+        Self {
+            min: Point3::new(f64::INFINITY, f64::INFINITY, f64::INFINITY),
+            max: Point3::new(f64::NEG_INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY),
+        }
+    }
+}
+
 impl Aabb {
     pub fn new(min: Point3, max: Point3) -> Self {
         Self { min, max }
+    }
+
+    pub fn merge(&mut self, b: Aabb) {
+        self.min = Point3::new(
+            self.min.x().min(b.min.x()),
+            self.min.y().min(b.min.y()),
+            self.min.z().min(b.min.z()),
+        );
+        self.max = Point3::new(
+            self.max.x().max(b.max.x()),
+            self.max.y().max(b.max.y()),
+            self.max.z().max(b.max.z()),
+        );
     }
 
     /// We know that a ray is P(t) = Q + tD

@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use crate::hittable::bvh_node::Aabb;
+use crate::hittable::aabb::Aabb;
 use crate::material::Material;
 use crate::math::ray::Ray;
 use crate::math::vec3::{self, Point3, Vec3};

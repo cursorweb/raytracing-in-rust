@@ -1,3 +1,4 @@
+use crate::hittable::aabb::Aabb;
 use crate::hittable::{HitRecord, Hittable};
 use crate::math::ray::Ray;
 
@@ -5,6 +6,7 @@ use crate::math::ray::Ray;
 #[derive(Default)]
 pub struct HittableList {
     objects: Vec<Box<dyn Hittable>>,
+    bbox: Aabb,
 }
 
 impl HittableList {
@@ -13,6 +15,7 @@ impl HittableList {
     }
 
     pub fn add(&mut self, object: Box<dyn Hittable>) {
+        self.bbox.merge(object.bounding_box());
         self.objects.push(object);
     }
 
@@ -34,6 +37,10 @@ impl Hittable for HittableList {
         }
 
         temp_rec
+    }
+
+    fn bounding_box(&self) -> Aabb {
+        self.bbox
     }
 
     fn geometry_stats(&self) -> crate::hittable::GeometryStats {
