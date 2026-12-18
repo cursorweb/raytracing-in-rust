@@ -1,11 +1,13 @@
+use std::sync::Arc;
+
 use crate::hittable::aabb::Aabb;
-use crate::hittable::{HitRecord, Hittable};
+use crate::hittable::{BvhNode, HitRecord, Hittable};
 use crate::math::ray::Ray;
 
 /// A hittable_list is a collection of objects
 #[derive(Default)]
 pub struct HittableList {
-    objects: Vec<Box<dyn Hittable>>,
+    objects: Vec<Arc<dyn Hittable>>,
     bbox: Aabb,
 }
 
@@ -14,9 +16,13 @@ impl HittableList {
         Default::default()
     }
 
-    pub fn add(&mut self, object: Box<dyn Hittable>) {
+    pub fn add(&mut self, object: Arc<dyn Hittable>) {
         self.bbox.merge(object.bounding_box());
         self.objects.push(object);
+    }
+
+    pub fn to_bvh(mut self) -> BvhNode {
+        BvhNode::new(&mut self.objects)
     }
 
     pub fn len(&self) -> usize {
@@ -47,7 +53,7 @@ impl Hittable for HittableList {
         let mut stats = crate::hittable::GeometryStats {
             objects: 0,
             triangles: 0,
-            bytes: size_of::<Self>() + self.objects.capacity() * size_of::<Box<dyn Hittable>>(),
+            bytes: size_of::<Self>() + self.objects.capacity() * size_of::<Arc<dyn Hittable>>(),
         };
         for object in &self.objects {
             let s = object.geometry_stats();

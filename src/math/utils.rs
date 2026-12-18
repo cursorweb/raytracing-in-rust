@@ -20,6 +20,12 @@ pub fn random_double_range(min: f64, max: f64) -> f64 {
     min + (max - min) * random_double()
 }
 
+/// Return a random real in [min, max]
+/// TODO: prettify this ugly interface
+pub fn random_int_range(min: i32, max: i32) -> usize {
+    rand::random_range(min..=max) as usize
+}
+
 pub fn clamp(x: f64, min: f64, max: f64) -> f64 {
     if x < min {
         return min;

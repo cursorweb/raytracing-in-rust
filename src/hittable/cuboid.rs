@@ -15,7 +15,7 @@ pub fn new_cuboid(
     h: f64,
     d: f64,
     mat: Arc<dyn Material>,
-) -> Box<Mesh> {
+) -> Arc<Mesh> {
     let v0 = Point3::new(x, y, z);
     let v1 = Point3::new(x + w, y, z);
     let v2 = Point3::new(x + w, y + h, z);
@@ -47,7 +47,7 @@ pub fn new_cuboid(
         Triangle::new(v0, v5, v1, mat.clone()),
     ];
 
-    Box::new(Mesh::new(objects))
+    Arc::new(Mesh::new(objects))
 }
 
 /// x red, y green, z blue

@@ -1,5 +1,6 @@
 use crate::{Point3, Ray};
 
+/// Bounding box. Note that invariants `ax_min <= ax_max` must hold.
 #[derive(Clone, Copy)]
 pub struct Aabb {
     min: Point3,
@@ -18,6 +19,15 @@ impl Default for Aabb {
 impl Aabb {
     pub fn new(min: Point3, max: Point3) -> Self {
         Self { min, max }
+    }
+
+    pub fn from_bbox(mut a: Aabb, b: Aabb) -> Self {
+        a.merge(b);
+        a
+    }
+
+    pub fn axis_min(&self, axis: usize) -> f64 {
+        [self.min.x(), self.min.y(), self.min.z()][axis]
     }
 
     pub fn merge(&mut self, b: Aabb) {

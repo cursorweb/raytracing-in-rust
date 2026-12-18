@@ -10,11 +10,11 @@ use crate::{
     math::vec3::Point3,
 };
 
-pub fn tree(pos: Point3) -> Box<Mesh> {
+pub fn tree(pos: Point3) -> Arc<Mesh> {
     let material = Arc::new(Lambertian::new(Color::new(0.2, 0.8, 0.1)));
 
     let scale = 1.0 / 10.0;
-    let mesh = Box::new(import_stl(
+    let mesh = Arc::new(import_stl(
         "lowpoly_tree.stl",
         material,
         &|x, y, z| {
@@ -30,11 +30,11 @@ pub fn tree(pos: Point3) -> Box<Mesh> {
     mesh
 }
 
-pub fn grass(pos: Point3) -> Box<Mesh> {
+pub fn grass(pos: Point3) -> Arc<Mesh> {
     let material = Arc::new(Lambertian::new(Color::new(0.2, 0.8, 0.1)));
 
     let scale = 1.0 / 1000.0;
-    let mesh = Box::new(import_stl(
+    let mesh = Arc::new(import_stl(
         "grass.stl",
         material,
         &|x, y, z| {
@@ -50,11 +50,11 @@ pub fn grass(pos: Point3) -> Box<Mesh> {
     mesh
 }
 
-pub fn rock(pos: Point3) -> Box<Mesh> {
+pub fn rock(pos: Point3) -> Arc<Mesh> {
     let material = Arc::new(Lambertian::new(Color::new(0.3, 0.3, 0.3)));
 
     let scale = 1.0 / 400.0;
-    let mesh = Box::new(import_stl(
+    let mesh = Arc::new(import_stl(
         "rock.stl",
         material,
         &|x, y, z| {
@@ -70,11 +70,11 @@ pub fn rock(pos: Point3) -> Box<Mesh> {
     mesh
 }
 
-pub fn dragon(pos: Point3) -> Box<Mesh> {
+pub fn dragon(pos: Point3) -> Arc<Mesh> {
     let mat = Arc::new(Metal::new(Color::new(0.67, 0.1, 0.1), 0.1));
 
     let scale = 1.0 / 40.0;
-    let mesh = Box::new(import_stl(
+    let mesh = Arc::new(import_stl(
         "small_dragon.stl",
         mat,
         &|x, y, z| {
@@ -105,11 +105,11 @@ fn rotate_by(x: f64, y: f64, z: f64, deg: f64) -> (f64, f64, f64) {
     (new_x, new_y, new_z)
 }
 
-pub fn whale(pos: Point3) -> Box<Mesh> {
+pub fn whale(pos: Point3) -> Arc<Mesh> {
     let material = Arc::new(Lambertian::new(Color::new(0.22, 0.42, 0.75)));
 
     let scale = 0.5;
-    let mesh = Box::new(import_stl(
+    let mesh = Arc::new(import_stl(
         "whale.stl",
         material,
         &|x, y, z| {

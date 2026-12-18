@@ -23,6 +23,8 @@ fn main() {
         print_scene_stats(&world, IMAGE_WIDTH, IMAGE_HEIGHT, args.samples);
     }
 
+    let world = world.to_bvh();
+
     // Render to image.png
     let start = Instant::now();
     let image = render(

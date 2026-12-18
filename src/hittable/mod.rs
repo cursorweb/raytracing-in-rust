@@ -1,4 +1,5 @@
 mod aabb;
+mod bvh_node;
 mod cuboid;
 mod hittable;
 mod hittable_list;
@@ -8,6 +9,7 @@ mod sphere;
 mod stats;
 mod triangle;
 
+pub use bvh_node::*;
 pub use cuboid::*;
 pub use hittable::*;
 pub use hittable_list::*;

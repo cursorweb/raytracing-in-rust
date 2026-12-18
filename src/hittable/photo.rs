@@ -2,6 +2,7 @@ use std::sync::Arc;
 
 use image::{ImageBuffer, ImageReader, Rgba};
 
+use crate::hittable::aabb::Aabb;
 use crate::hittable::{GeometryStats, HitRecord, Hittable, Triangle};
 use crate::material::Material;
 use crate::math::ray::Ray;
@@ -9,8 +10,12 @@ use crate::math::vec3::{self, Point3};
 
 pub struct Photo {
     top_left: Point3,
+
+    // World size
     width: f64,
     height: f64,
+
+    /// Source image width
     image_width: u32,
     image_height: u32,
 
@@ -18,6 +23,8 @@ pub struct Photo {
     u: Point3,
     /// 'y'
     v: Point3,
+
+    /// A rectangle is made of two triangles
     rect: (Triangle, Triangle),
     pixels: ImageBuffer<Rgba<u8>, Vec<u8>>,
 }
@@ -32,7 +39,10 @@ impl Photo {
         v: Point3,
         mat: Arc<dyn Material>,
     ) -> Self {
-        let image = ImageReader::open(file).unwrap().decode().unwrap();
+        let image = ImageReader::open(file)
+            .expect("Can't open file")
+            .decode()
+            .expect("Can't decode file");
         let pixels = image.to_rgba8();
 
         let p0 = top_left;
@@ -68,6 +78,7 @@ impl Hittable for Photo {
         if let Some(record) = record {
             let rel = record.p - self.top_left;
 
+            // map to the actual (x, y) on the image (value from 0 to 1)
             let u = vec3::dot(rel, self.u) / self.width;
             let v = vec3::dot(rel, self.v) / self.height;
 
@@ -83,6 +94,10 @@ impl Hittable for Photo {
         }
 
         None
+    }
+
+    fn bounding_box(&self) -> Aabb {
+        Aabb::from_bbox(self.rect.0.bounding_box(), self.rect.1.bounding_box())
     }
 
     fn geometry_stats(&self) -> GeometryStats {

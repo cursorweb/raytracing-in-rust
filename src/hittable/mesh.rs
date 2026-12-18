@@ -1,3 +1,4 @@
+use crate::hittable::aabb::Aabb;
 use crate::hittable::{HitRecord, Hittable, Triangle};
 use crate::math::ray::Ray;
 use crate::math::vec3::Point3;
@@ -71,6 +72,14 @@ impl Hittable for Mesh {
         }
 
         temp_rec
+    }
+
+    fn bounding_box(&self) -> Aabb {
+        let mut bbox = Aabb::default();
+        for tri in &self.objects {
+            bbox.merge(tri.bounding_box());
+        }
+        bbox
     }
 
     fn geometry_stats(&self) -> crate::hittable::GeometryStats {

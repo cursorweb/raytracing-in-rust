@@ -5,6 +5,8 @@ use crate::material::Material;
 use crate::math::ray::Ray;
 use crate::math::vec3::{Point3, Vec3, cross, dot, unit_vector};
 
+use super::aabb::Aabb;
+
 pub struct Triangle {
     pub vertex0: Point3,
     pub vertex1: Point3,
@@ -85,6 +87,26 @@ impl Hittable for Triangle {
 
         rec.set_face_normal(ray, triangle_normal);
         Some(rec)
+    }
+
+    fn bounding_box(&self) -> Aabb {
+        // find the min and max point
+        // add epsilon padding for floating point math
+        let min = Point3::new(
+            self.vertex0.x().min(self.vertex1.x()).min(self.vertex2.x()),
+            self.vertex0.y().min(self.vertex1.y()).min(self.vertex2.y()),
+            self.vertex0.z().min(self.vertex1.z()).min(self.vertex2.z()),
+        );
+        let max = Point3::new(
+            self.vertex0.x().max(self.vertex1.x()).max(self.vertex2.x()),
+            self.vertex0.y().max(self.vertex1.y()).max(self.vertex2.y()),
+            self.vertex0.z().max(self.vertex1.z()).max(self.vertex2.z()),
+        );
+        let epsilon = 1e-4;
+        Aabb::new(
+            Point3::new(min.x() - epsilon, min.y() - epsilon, min.z() - epsilon),
+            Point3::new(max.x() + epsilon, max.y() + epsilon, max.z() + epsilon),
+        )
     }
 
     fn geometry_stats(&self) -> GeometryStats {

@@ -16,20 +16,20 @@ pub fn create_scene() -> (HittableList, Camera) {
     let mut world = HittableList::new();
 
     let water_mat = Arc::new(Dielectric::new(1.33, Color::new(0.6, 0.8, 1.0)));
-    world.add(Box::new(Sphere::new(
+    world.add(Arc::new(Sphere::new(
         Point3::new(0.0, -1000.0, 0.0),
         1000.0,
         water_mat,
     )));
 
     let sand_mat = Arc::new(Lambertian::new(Color::new(1.0, 1.0, 0.5)));
-    world.add(Box::new(Sphere::new(
+    world.add(Arc::new(Sphere::new(
         Point3::new(0.0, -99.0, 0.0),
         100.0,
         sand_mat,
     )));
 
-    world.add(Box::new(Photo::new(
+    world.add(Arc::new(Photo::new(
         "stl_folder/cs128h.png",
         Point3::new(0.0, 6.0, 6.4),
         12.800,
